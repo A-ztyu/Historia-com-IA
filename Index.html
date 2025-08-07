@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Você no Mundo do Ballet</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+        
+        :root {
+            --cor-fundo: #BB7897;
+            --cor-principal: #F7C1FA;
+            --cor-secundaria: #B36083;
+            --cor-destaque: #DA668D;
+            --cor-texto: #D7F9FF;
+        }
+        
+        body {
+            background-color: var(--cor-fundo);
+            background-image: url('https://pam.byu.edu/wp-content/uploads/2014/11/2304-11-0869.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-blend-mode: overlay;
+            color: var(--cor-texto);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .caixa-principal {
+            background-color: rgba(141,71,92,0.85);
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(43, 222, 253, 0.2);
+            backdrop-filter: blur(5px);
+        }
+        
+        h1, .caixa-perguntas, .caixa-resultado {
+            font-family: 'Chakra Petch', sans-serif;
+        }
+        
+        h1 {
+            color: var(--cor-destaque);
+        }
+        
+        button {
+            background-color: var(--cor-secundaria);
+            color: var(--cor-texto);
+            border: none;
+            border-radius: 15px;
+            padding: 15px;
+            transition: background-color 0.3s;
+            cursor: pointer;
+            margin: 5px;
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        button:hover {
+            background-color: var(--cor-destaque);
+            color: var(--cor-principal);
+        }
+        
+        .caixa-resultado {
+            display: none;
+        }
+        
+        .caixa-resultado.mostrar {
+            display: block;
+        }
+        
+        .caixa-alternativas {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .tela-inicial p {
+            text-align: left;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .texto-resultado {
+            text-align: left;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="caixa-principal">
+        <h1>Você no Mundo do Ballet</h1>
+        <div class="tela-inicial">
+            <p>O ballet clássico é uma das formas de arte mais belas e exigentes do mundo. 
+               Desde suas origens nas cortes renascentistas italianas até os grandiosos 
+               palcos atuais, o ballet encanta com sua combinação única de técnica precisa 
+               e expressão emocional. Nesta jornada, você explorará os desafios, paixões 
+               e histórias por trás das sapatilhas de ponta e tutus. Prepare-se para 
+               descobrir como seria sua trajetória neste mundo de disciplina e graça.</p>
+            <button class="iniciar-btn">Iniciar Jornada</button>
+        </div>
+        <div class="caixa-perguntas"></div>
+        <div class="caixa-alternativas"></div>
+        <div class="caixa-resultado">
+            <p class="texto-resultado"></p>
+            <button class="novamente-btn">Dançar Novamente</button>
+        </div>
+    </div>
+
+    <script>
+        const nomes = ["Ana", "Gabriele", "Juliana", "Alice", "Isabela", "Lucas", "Beatriz"];
+        
+        function aleatorio(lista) {
+            const posicao = Math.floor(Math.random() * lista.length);
+            return lista[posicao];
+        }
+        
+        const nome = aleatorio(nomes);
+
+        const perguntas = [
+            {
+                enunciado: "Você está assistindo a uma apresentação de ballet pela primeira vez e se encanta com a graça dos movimentos. Qual seu primeiro pensamento?",
+                alternativas: [
+                    {
+                        texto: "Quero aprender a me mover com essa elegância!",
+                        afirmacao: [
+                            `${nome} ficou fascinado(a) pela beleza do ballet e decidiu começar aulas.`,
+                            `${nome} se inspirou nos bailarinos e quis experimentar essa forma de arte.`
+                        ],
+                        proxima: 1,
+                    },
+                    {
+                        texto: "Admirar é suficiente, deve ser muito difícil!",
+                        afirmacao: [
+                            `${nome} apreciava o ballet à distância, achando que era muito exigente fisicamente.`,
+                            `${nome} respeitava muito os bailarinos, mas não se via praticando.`
+                        ],
+                        proxima: 2,
+                    },
+                ]
+            },
+            {
+                enunciado: "Você decidiu começar aulas de ballet. Na primeira aula, a professora enfatiza a importância:",
+                alternativas: [
+                    {
+                        texto: "Da disciplina e técnica correta",
+                        afirmacao: [
+                            `${nome} entendeu que ballet requer paciência e dedicação aos detalhes.`,
+                            `${nome} passou a valorizar os anos de treino por trás de cada movimento.`
+                        ],
+                        proxima: 3,
+                    },
+                    {
+                        texto: "De expressar emoções através dos movimentos",
+                        afirmacao: [
+                            `${nome} se apaixonou pelo aspecto artístico e expressivo do ballet.`,
+                            `${nome} descobriu que ballet vai além da técnica - é sobre contar histórias.`
+                        ],
+                        proxima: 4,
+                    },
+                ]
+            },
+            {
+                enunciado: "Ao continuar assistindo apresentações, você se impressiona mais com:",
+                alternativas: [
+                    {
+                        texto: "A precisão técnica e sincronia do corpo de baile",
+                        afirmacao: [
+                            `${nome} passou a analisar os detalhes técnicos de cada performance.`,
+                            `${nome} admirou a perfeita harmonia entre todos os bailarinos no palco.`
+                        ],
+                        proxima: 5,
+                    },
+                    {
+                        texto: "A interpretação dramática dos solistas",
+                        afirmacao: [
+                            `${nome} se emocionou com a capacidade dos bailarinos de transmitir sentimentos.`,
+                            `${nome} se identificou com o poder narrativo do ballet clássico.`
+                        ],
+                        proxima: 6,
+                    },
+                ]
+            },
+            {
+                enunciado: "Sua professora sugere que você participe de um espetáculo estudantil. Como reage?",
+                alternativas: [
+                    {
+                        texto: "Fica animado(a) com a chance de se apresentar",
+                        afirmacao: [
+                            `${nome} encarou como oportunidade de superar a timidez no palco.`,
+                            `${nome} se dedicou intensamente aos ensaios para dar seu melhor.`
+                        ],
+                        proxima: 7,
+                    },
+                    {
+                        texto: "Fica nervoso(a) com a ideia de se apresentar",
+                        afirmacao: [
+                            `${nome} preferiu continuar aprendendo antes de se apresentar publicamente.`,
+                            `${nome} achou que precisava de mais preparo técnico e confiança.`
+                        ],
+                        proxima: 8,
+                    },
+                ]
+            },
+            {
+                enunciado: "Ao assistir 'O Lago dos Cisnes', você se identifica mais com:",
+                alternativas: [
+                    {
+                        texto: "Odette, o Cisne Branco",
+                        afirmacao: [
+                            `${nome} se comoveu com a fragilidade e pureza da personagem.`,
+                            `${nome} admirou a técnica requintada necessária para este papel.`
+                        ],
+                    },
+                    {
+                        texto: "Odile, o Cisne Negro",
+                        afirmacao: [
+                            `${nome} foi cativado(a) pela personalidade forte e virtuosismo técnico.`,
+                            `${nome} se encantou com os 32 fouettés e a energia do personagem.`
+                        ],
+                    },
+                ]
+            },
+            {
+                enunciado: "Qual aspecto do ballet você acha mais desafiador?",
+                alternativas: [
+                    {
+                        texto: "A exigência física e rigidez técnica",
+                        afirmacao: [
+                            `${nome} respeitou profundamente a resistência dos bailarinos profissionais.`,
+                            `${nome} entendeu porque muitos consideram ballet um dos estilos mais difíceis.`
+                        ],
+                    },
+                    {
+                        texto: "A necessidade de expressão artística constante",
+                        afirmacao: [
+                            `${nome} percebeu que técnica sozinha não basta - é preciso alma.`,
+                            `${nome} admirou como os grandes bailarinos transmitem emoções puras.`
+                        ],
+                    },
+                ]
+            },
+            {
+                enunciado: "Se pudesse ter um momento mágico no ballet, seria:",
+                alternativas: [
+                    {
+                        texto: "Dançar o solo de 'A Morte do Cisne' com perfeição",
+                        afirmacao: [
+                            `${nome} sonhou em capturar a beleza trágica desta peça icônica.`,
+                            `${nome} se identificou com a expressão pura e minimalista da coreografia.`
+                        ],
+                    },
+                    {
+                        texto: "Executar os impressionantes saltos de 'Don Quixote'",
+                        afirmacao: [
+                            `${nome} ficou maravilhado(a) com o poder atlético e alegria destes movimentos.`,
+                            `${nome} adoraria dominar a técnica virtuosística deste ballet animado.`
+                        ],
+                    },
+                ]
+            }
+        ];
+
+        // Substitui "você" pelo nome aleatório nas perguntas
+        for (const pergunta of perguntas) {
+            pergunta.enunciado = pergunta.enunciado.replace(/você/g, nome);
+        }
+
+        // Elementos da DOM
+        const caixaPerguntas = document.querySelector(".caixa-perguntas");
+        const caixaAlternativas = document.querySelector(".caixa-alternativas");
+        const caixaResultado = document.querySelector(".caixa-resultado");
+        const textoResultado = document.querySelector(".texto-resultado");
+        const botaoJogarNovamente = document.querySelector(".novamente-btn");
+        const botaoIniciar = document.querySelector(".iniciar-btn");
+        const telaInicial = document.querySelector(".tela-inicial");
+
+        let atual = 0;
+        let perguntaAtual;
+        let historiaFinal = "";
+
+        // Event Listeners
+        botaoIniciar.addEventListener('click', iniciaJogo);
+        botaoJogarNovamente.addEventListener('click', jogaNovamente);
+
+        // Funções do jogo
+        function iniciaJogo() {
+            atual = 0;
+            historiaFinal = "";
+            telaInicial.style.display = 'none';
+            mostraPergunta();
+        }
+
+        function mostraPergunta() {
+            if (atual >= perguntas.length) {
+                mostraResultado();
+                return;
+            }
+            perguntaAtual = perguntas[atual];
+            caixaPerguntas.textContent = perguntaAtual.enunciado;
+            caixaAlternativas.textContent = "";
+            mostraAlternativas();
+        }
+
+        function mostraAlternativas() {
+            for (const alternativa of perguntaAtual.alternativas) {
+                const botaoAlternativas = document.createElement("button");
+                botaoAlternativas.textContent = alternativa.texto;
+                botaoAlternativas.addEventListener("click", () => respostaSelecionada(alternativa));
+                caixaAlternativas.appendChild(botaoAlternativas);
+            }
+        }
+
+        function respostaSelecionada(opcaoSelecionada) {
+            const afirmacoes = aleatorio(opcaoSelecionada.afirmacao);
+            historiaFinal += afirmacoes + " ";
+            if (opcaoSelecionada.proxima !== undefined) {
+                atual = opcaoSelecionada.proxima;
+            } else {
+                mostraResultado();
+                return;
+            }
+            mostraPergunta();
+        }
+
+        function mostraResultado() {
+            caixaPerguntas.textContent = `No mundo do ballet, ${nome}`;
+            textoResultado.textContent = historiaFinal;
+            caixaAlternativas.textContent = "";
+            caixaResultado.classList.add("mostrar");
+        }
+
+        function jogaNovamente() {
+            atual = 0;
+            historiaFinal = "";
+            caixaResultado.classList.remove("mostrar");
+            mostraPergunta();
+        }
+    </script>
+</body>
+</html>
